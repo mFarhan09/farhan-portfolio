@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin - Complete Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #111;
+            border-bottom: 1px solid #262626;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            border: none;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #262626;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.9;
+        }
+
+        .save-message {
+            position: fixed;
+            top: 80px;
+            right: 1rem;
+            background: #14b8a6;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            z-index: 50;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .tabs {
+            background: #111;
+            border-bottom: 1px solid #262626;
+            overflow-x: auto;
+        }
+
+        .tabs-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            color: #a1a1aa;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            text-transform: capitalize;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-size: 0.875rem;
+            font-family: inherit;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            color: #14b8a6;
+            border-bottom-color: #14b8a6;
+        }
+
+        .tab:hover {
+            color: #14b8a6;
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .card {
+            background: #161616;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid #262626;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            color: #a1a1aa;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #404040;
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            color: #fff;
+            outline: none;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-textarea {
+            resize: vertical;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            border-color: #14b8a6;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .entry-card {
+            background: #161616;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid #262626;
+            border-top: 3px solid #14b8a6;
+            margin-bottom: 1.5rem;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .entry-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .btn-delete {
+            background: transparent;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+        .btn-delete:hover {
+            opacity: 0.8;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #404040;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            background: #1a1a1a;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload-area:hover {
+            border-color: #14b8a6;
+            background: #1f1f1f;
+        }
+
+        .file-upload-area.has-file {
+            border-color: #14b8a6;
+            background: rgba(20, 184, 166, 0.1);
+        }
+
+        .preview-box {
+            background: #1a1a1a;
+            border: 1px solid #404040;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .preview-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <div class="header-content">
+                <h1 class="header-title">Portfolio Admin - Complete Manager</h1>
+                <div class="header-actions">
+                    <label class="btn btn-secondary">
+                        <span>📥 Import</span>
+                        <input type="file" id="importBtn" accept=".json" style="display: none;">
+                    </label>
+                    <button class="btn btn-secondary" id="exportBtn">📤 Export</button>
+                    <button class="btn btn-primary" id="saveBtn">💾 Save All</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="saveMessage" class="save-message hidden"></div>
+
+        <div class="tabs">
+            <div class="tabs-content">
+                <button class="tab active" data-tab="hero">Hero</button>
+                <button class="tab" data-tab="education">Education</button>
+                <button class="tab" data-tab="resume">Resume</button>
+                <button class="tab" data-tab="projects">Projects</button>
+                <button class="tab" data-tab="repositories">GitHub Repos</button>
+                <button class="tab" data-tab="interests">Interests</button>
+                <button class="tab" data-tab="goals">Goals</button>
+                <button class="tab" data-tab="contact">Contact</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Hero Tab -->
+            <div id="heroTab" class="tab-content">
+                <div class="card-header">
+                    <h2 class="card-title">Hero Section</h2>
+                </div>
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-input" id="heroName">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tagline</label>
+                        <input type="text" class="form-input" id="heroTagline">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" id="heroDescription" rows="5"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Profile Image</label>
+                        <div class="file-upload-area" id="profileImageUpload">
+                            <p>📷 Click to upload profile image (PNG/JPG)</p>
+                            <input type="file" id="profileImageInput" accept="image/*" style="display: none;">
+                        </div>
+                        <div id="profileImagePreview"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Tab -->
+            <div id="educationTab" class="tab-content hidden">
+                <div class="card-header">
+                    <h2 class="card-title">Education</h2>
+                    <button class="btn btn-primary" id="addEducationBtn">➕ Add</button>
+                </div>
+                <div id="educationList"></div>
+            </div>
+
+            <!-- Resume Tab -->
+            <div id="resumeTab" class="tab-content hidden">
+                <div class="card-header">
+                    <h2 class="card-title">Resume</h2>
+                </div>
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">Resume PDF</label>
+                        <div class="file-upload-area" id="resumeUpload">
+                            <p>📄 Click to upload resume (PDF only)</p>
+                            <input type="file" id="resumeInput" accept=".pdf" style="display: none;">
+                        </div>
+                        <div id="resumePreview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Updated Date</label>
+                        <input type="text" class="form-input" id="resumeDate" placeholder="e.g., January 2024">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Tab -->
+            <div id="projectsTab" class="tab-content hidden">
+                <div class="card-header">
+                    <h2 class="card-title">Projects</h2>
+                    <button class="btn btn-primary" id="addProjectBtn">➕ Add</button>
+                </div>
+                <div id="projectsList"></div>
+            </div>
+
+            <!-- GitHub Repositories Tab -->
+            <div id="repositoriesTab" class="tab-content hidden">
+                <div class="card-header">
+                    <h2 class="card-title">GitHub Repositories</h2>
+                    <button class="btn btn-primary" id="addRepoBtn">➕ Add</button>
+                </div>
+                <div id="repositoriesList"></div>
+            </div>
+
+            <!-- Interests Tab -->
+            <div id="interestsTab" class="tab-content hidden">
+                <div class="card-header">
+                    <h2 class="card-title">Interests</h2>
+                    <button class="btn btn-primary" id="addInterestBtn">➕ Add</button>
+                </div>
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">Interests Introduction</label>
+                        <textarea class="form-textarea" id="interestsIntro" rows="3"></textarea>
+                    </div>
+                </div>
+                <div id="interestsList"></div>
+            </div>
+
+            <!-- Goals Tab -->
+            <div id="goalsTab" class="tab-content hidden">
+                <div class="card-header">
+                    <h2 class="card-title">Future Goals</h2>
+                    <button class="btn btn-primary" id="addGoalBtn">➕ Add</button>
+                </div>
+                <div id="goalsList"></div>
+            </div>
+
+            <!-- Contact Tab -->
+            <div id="contactTab" class="tab-content hidden">
+                <div class="card-header">
+                    <h2 class="card-title">Contact Info</h2>
+                </div>
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">Contact Introduction</label>
+                        <textarea class="form-textarea" id="contactIntro" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="contactEmail">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">GitHub Username</label>
+                        <input type="text" class="form-input" id="contactGithub">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">LinkedIn Username</label>
+                        <input type="text" class="form-input" id="contactLinkedin">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Twitter Username (Optional)</label>
+                        <input type="text" class="form-input" id="contactTwitter">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Medium Username (Optional)</label>
+                        <input type="text" class="form-input" id="contactMedium">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Instagram Username (Optional)</label>
+                        <input type="text" class="form-input" id="contactInstagram">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Complete Data Structure
+        let data = {
+            hero: {
+                name: 'Muhammad Farhan',
+                tagline: 'C++ & ML Developer | Systems Engineer',
+                description: 'Passionate developer specializing in high-performance systems and machine learning.',
+                profileImage: ''
+            },
+            education: [],
+            resume: {
+                file: '',
+                fileName: '',
+                lastUpdated: 'January 2024'
+            },
+            projects: [],
+            repositories: [],
+            interests: {
+                intro: 'Beyond coding, I explore various topics and share insights across different platforms.',
+                items: []
+            },
+            goals: [],
+            contact: {
+                intro: "I'm always interested in discussing new opportunities, collaborating on exciting projects, or simply having conversations about technology and its impact on our world.",
+                email: 'your.email@example.com',
+                github: 'yourusername',
+                linkedin: 'yourusername',
+                twitter: '',
+                medium: '',
+                instagram: ''
+            }
+        };
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab + 'Tab').classList.remove('hidden');
+            });
+        });
+
+        // Load all data
+        function loadData() {
+            // Hero
+            document.getElementById('heroName').value = data.hero.name;
+            document.getElementById('heroTagline').value = data.hero.tagline;
+            document.getElementById('heroDescription').value = data.hero.description;
+            
+            // Resume
+            document.getElementById('resumeDate').value = data.resume.lastUpdated;
+            if (data.resume.fileName) {
+                showResumePreview();
+            }
+            
+            // Interests
+            document.getElementById('interestsIntro').value = data.interests.intro;
+            
+            // Contact
+            document.getElementById('contactIntro').value = data.contact.intro;
+            document.getElementById('contactEmail').value = data.contact.email;
+            document.getElementById('contactGithub').value = data.contact.github;
+            document.getElementById('contactLinkedin').value = data.contact.linkedin;
+            document.getElementById('contactTwitter').value = data.contact.twitter || '';
+            document.getElementById('contactMedium').value = data.contact.medium || '';
+            document.getElementById('contactInstagram').value = data.contact.instagram || '';
+            
+            renderEducation();
+            renderProjects();
+            renderRepositories();
+            renderInterests();
+            renderGoals();
+        }
+
+        // Profile Image Upload
+        const profileImageUpload = document.getElementById('profileImageUpload');
+        const profileImageInput = document.getElementById('profileImageInput');
+        
+        profileImageUpload.addEventListener('click', () => profileImageInput.click());
+        profileImageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    data.hero.profileImage = event.target.result;
+                    profileImageUpload.classList.add('has-file');
+                    document.getElementById('profileImagePreview').innerHTML = `
+                        <div class="preview-box">
+                            <div class="preview-info">
+                                <span>✓ ${file.name}</span>
+                            </div>
+                            <button class="btn-delete" onclick="removeProfileImage()">🗑️</button>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function removeProfileImage() {
+            data.hero.profileImage = '';
+            profileImageUpload.classList.remove('has-file');
+            document.getElementById('profileImagePreview').innerHTML = '';
+            profileImageInput.value = '';
+        }
+
+        // Resume Upload
+        const resumeUpload = document.getElementById('resumeUpload');
+        const resumeInput = document.getElementById('resumeInput');
+        
+        resumeUpload.addEventListener('click', () => resumeInput.click());
+        resumeInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && file.type === 'application/pdf') {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    data.resume.file = event.target.result;
+                    data.resume.fileName = file.name;
+                    resumeUpload.classList.add('has-file');
+                    showResumePreview();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                alert('Please upload a PDF file');
+            }
+        });
+
+        function showResumePreview() {
+            document.getElementById('resumePreview').innerHTML = `
+                <div class="preview-box">
+                    <div class="preview-info">
+                        <span>✓ ${data.resume.fileName}</span>
+                    </div>
+                    <button class="btn-delete" onclick="removeResume()">🗑️</button>
+                </div>
+            `;
+        }
+
+        function removeResume() {
+            data.resume.file = '';
+            data.resume.fileName = '';
+            resumeUpload.classList.remove('has-file');
+            document.getElementById('resumePreview').innerHTML = '';
+            resumeInput.value = '';
+        }
+
+        // Render Education
+        function renderEducation() {
+            const list = document.getElementById('educationList');
+            list.innerHTML = data.education.map((edu, index) => `
+                <div class="entry-card">
+                    <div class="entry-header">
+                        <h3 class="entry-title">Education Entry</h3>
+                        <button class="btn-delete" onclick="deleteEducation(${index})">🗑️</button>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Date Range</label>
+                            <input type="text" class="form-input" value="${edu.dateRange}" onchange="data.education[${index}].dateRange = this.value">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" onchange="data.education[${index}].status = this.value">
+                                <option ${edu.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                                <option ${edu.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                <option ${edu.status === 'Expected' ? 'selected' : ''}>Expected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Degree</label>
+                        <input type="text" class="form-input" value="${edu.degree}" onchange="data.education[${index}].degree = this.value">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Institution</label>
+                        <input type="text" class="form-input" value="${edu.institution}" onchange="data.education[${index}].institution = this.value">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" rows="3" onchange="data.education[${index}].description = this.value">${edu.description}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Highlights (comma-separated)</label>
+                        <input type="text" class="form-input" value="${edu.highlights.join(', ')}" onchange="data.education[${index}].highlights = this.value.split(',').map(s => s.trim())">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+   
+// Render Projects - IMPROVED VERSION
+function renderProjects() {
+    const list = document.getElementById('projectsList');
+    list.innerHTML = data.projects.map((proj, index) => `
+        <div class="entry-card">
+            <div class="entry-header">
+                <h3 class="entry-title">Project #${index + 1}: ${proj.title || 'New Project'}</h3>
+                <button class="btn-delete" onclick="deleteProject(${index})">🗑️</button>
+            </div>
+            
+            <!-- Basic Info -->
+            <div class="form-group">
+                <label class="form-label">Project Title *</label>
+                <input type="text" class="form-input" value="${proj.title || ''}" 
+                    onchange="data.projects[${index}].title = this.value" 
+                    placeholder="ML Image Classification System">
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <input type="text" class="form-input" value="${proj.category || ''}" 
+                        onchange="data.projects[${index}].category = this.value" 
+                        placeholder="Machine Learning">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="text" class="form-input" value="${proj.date || ''}" 
+                        onchange="data.projects[${index}].date = this.value" 
+                        placeholder="2024">
+                </div>
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label">Duration</label>
+                    <input type="text" class="form-input" value="${proj.duration || ''}" 
+                        onchange="data.projects[${index}].duration = this.value" 
+                        placeholder="3 months">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Team</label>
+                    <input type="text" class="form-input" value="${proj.team || ''}" 
+                        onchange="data.projects[${index}].team = this.value" 
+                        placeholder="Solo Project">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Short Description *</label>
+                <textarea class="form-textarea" rows="3" 
+                    onchange="data.projects[${index}].description = this.value"
+                    placeholder="Brief description">${proj.description || ''}</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">GitHub URL *</label>
+                <input type="text" class="form-input" value="${proj.link || ''}" 
+                    onchange="data.projects[${index}].link = this.value"
+                    placeholder="https://github.com/username/repo">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Live Demo URL</label>
+                <input type="text" class="form-input" value="${proj.liveDemo || ''}" 
+                    onchange="data.projects[${index}].liveDemo = this.value">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Video URL</label>
+                <input type="text" class="form-input" value="${proj.videoUrl || ''}" 
+                    onchange="data.projects[${index}].videoUrl = this.value">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Technologies (comma-separated)</label>
+                <input type="text" class="form-input" 
+                    value="${(proj.technologies || []).join(', ')}" 
+                    onchange="data.projects[${index}].technologies = this.value.split(',').map(s => s.trim())">
+            </div>
+            
+            <!-- Stats Builder -->
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #262626;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <label class="form-label">📊 Stats</label>
+                    <button type="button" class="btn btn-secondary" style="padding: 0.25rem 0.75rem;" 
+                        onclick="addStat(${index})">+ Add</button>
+                </div>
+                <div id="stats-${index}">
+                    ${renderStats(proj.stats || [], index)}
+                </div>
+            </div>
+                            !-- Add this in renderProjects() function -->
+                <div class="form-group">
+                    <label class="form-label">📄 Project PDF Document</label>
+                    <div class="file-upload-area" id="projectPdfUpload-${index}" 
+                        onclick="document.getElementById('projectPdfInput-${index}').click()">
+                        <p>📄 Click to upload PDF document</p>
+                        <input type="file" id="projectPdfInput-${index}" accept=".pdf" 
+                            style="display: none;" 
+                            onchange="handleProjectPdfUpload(${index}, event)">
+                    </div>
+                    <div id="projectPdfPreview-${index}"></div>
+                </div>
+
+            
+            <!-- Features Builder -->
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #262626;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <label class="form-label">✨ Features</label>
+                    <button type="button" class="btn btn-secondary" style="padding: 0.25rem 0.75rem;" 
+                        onclick="addFeature(${index})">+ Add</button>
+                </div>
+                <div id="features-${index}">
+                    ${renderFeatures(proj.features || [], index)}
+                </div>
+            </div>
+            
+            <div class="form-group" style="margin-top: 2rem;">
+                <label class="form-label">Documentation (HTML)</label>
+                <textarea class="form-textarea" rows="6" 
+                    onchange="data.projects[${index}].documentation = this.value">${proj.documentation || ''}</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Gallery (one per line)</label>
+                <textarea class="form-textarea" rows="3" 
+                    onchange="data.projects[${index}].gallery = this.value.split('\\n').filter(s => s.trim())">${(proj.gallery || []).join('\n')}</textarea>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Add this function after the renderProjects function in admin.html
+
+function handleProjectPdfUpload(index, event) {
+    const file = event.target.files[0];
+    if (file && file.type === 'application/pdf') {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            data.projects[index].pdfFile = e.target.result;
+            data.projects[index].pdfFileName = file.name;
+            
+            // Show preview
+            const previewDiv = document.getElementById(`projectPdfPreview-${index}`);
+            previewDiv.innerHTML = `
+                <div class="preview-box">
+                    <div class="preview-info">
+                        <span>✓ ${file.name}</span>
+                    </div>
+                    <button class="btn-delete" onclick="removeProjectPdf(${index})">🗑️</button>
+                </div>
+            `;
+            
+            document.getElementById(`projectPdfUpload-${index}`).classList.add('has-file');
+        };
+        reader.readAsDataURL(file);
+    } else {
+        alert('Please upload a PDF file');
+    }
+}
+
+function removeProjectPdf(index) {
+    data.projects[index].pdfFile = '';
+    data.projects[index].pdfFileName = '';
+    document.getElementById(`projectPdfPreview-${index}`).innerHTML = '';
+    document.getElementById(`projectPdfUpload-${index}`).classList.remove('has-file');
+    document.getElementById(`projectPdfInput-${index}`).value = '';
+}
+
+
+
+function renderStats(stats, projIndex) {
+    if (!stats || stats.length === 0) return '<p style="color: #71717a;">No stats yet</p>';
+    return stats.map((stat, i) => `
+        <div style="background: #1a1a1a; padding: 1rem; border-radius: 0.5rem; margin-bottom: 0.5rem; display: flex; gap: 0.5rem;">
+            <input type="text" class="form-input" value="${stat.value || ''}" 
+                onchange="data.projects[${projIndex}].stats[${i}].value = this.value" 
+                placeholder="95%" style="flex: 1;">
+            <input type="text" class="form-input" value="${stat.label || ''}" 
+                onchange="data.projects[${projIndex}].stats[${i}].label = this.value" 
+                placeholder="Accuracy" style="flex: 1;">
+            <button class="btn-delete" onclick="removeStat(${projIndex}, ${i})">🗑️</button>
+        </div>
+    `).join('');
+}
+
+function renderFeatures(features, projIndex) {
+    if (!features || features.length === 0) return '<p style="color: #71717a;">No features yet</p>';
+    return features.map((feat, i) => `
+        <div style="background: #1a1a1a; padding: 1rem; border-radius: 0.5rem; margin-bottom: 0.5rem;">
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <input type="text" class="form-input" value="${feat.icon || ''}" 
+                    onchange="data.projects[${projIndex}].features[${i}].icon = this.value" 
+                    placeholder="🎯" style="width: 60px; text-align: center;">
+                <input type="text" class="form-input" value="${feat.title || ''}" 
+                    onchange="data.projects[${projIndex}].features[${i}].title = this.value" 
+                    placeholder="Title" style="flex: 1;">
+                <button class="btn-delete" onclick="removeFeature(${projIndex}, ${i})">🗑️</button>
+            </div>
+            <textarea class="form-textarea" rows="2" 
+                onchange="data.projects[${projIndex}].features[${i}].description = this.value"
+                placeholder="Description">${feat.description || ''}</textarea>
+        </div>
+    `).join('');
+}
+
+function addStat(projIndex) {
+    if (!data.projects[projIndex].stats) data.projects[projIndex].stats = [];
+    data.projects[projIndex].stats.push({ value: '', label: '' });
+    renderProjects();
+}
+
+function removeStat(projIndex, statIndex) {
+    data.projects[projIndex].stats.splice(statIndex, 1);
+    renderProjects();
+}
+
+function addFeature(projIndex) {
+    if (!data.projects[projIndex].features) data.projects[projIndex].features = [];
+    data.projects[projIndex].features.push({ icon: '✨', title: '', description: '' });
+    renderProjects();
+}
+
+function removeFeature(projIndex, featIndex) {
+    data.projects[projIndex].features.splice(featIndex, 1);
+    renderProjects();
+}
+
+
+
+// Render Goals
+        function renderGoals() {
+            const list = document.getElementById('goalsList');
+            list.innerHTML = data.goals.map((goal, index) => `
+                <div class="entry-card">
+                    <div class="entry-header">
+                        <h3 class="entry-title">Goal Entry</h3>
+                        <button class="btn-delete" onclick="deleteGoal(${index})">🗑️</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Title</label>
+                        <input type="text" class="form-input" value="${goal.title}" onchange="data.goals[${index}].title = this.value">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" rows="5" onchange="data.goals[${index}].description = this.value">${goal.description}</textarea>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add functions
+        document.getElementById('addEducationBtn').addEventListener('click', () => {
+            data.education.push({
+                id: Date.now(),
+                dateRange: '',
+                status: 'Completed',
+                degree: '',
+                institution: '',
+                description: '',
+                highlights: []
+            });
+            renderEducation();
+        });
+
+        document.getElementById('addProjectBtn').addEventListener('click', () => {
+            data.projects.push({
+                id: Date.now(),
+                title: '',
+                link: '',
+                description: '',
+                technologies: []
+            });
+            renderProjects();
+        });
+
+        document.getElementById('addRepoBtn').addEventListener('click', () => {
+            data.repositories.push({
+                id: Date.now(),
+                name: '',
+                link: '',
+                description: '',
+                language: '',
+                stars: 0,
+                forks: 0,
+                updated: 'Updated recently'
+            });
+            renderRepositories();
+        });
+
+        document.getElementById('addInterestBtn').addEventListener('click', () => {
+            data.interests.items.push({
+                id: Date.now(),
+                icon: '📚',
+                title: '',
+                description: '',
+                linkText: '',
+                linkUrl: ''
+            });
+            renderInterests();
+        });
+
+        document.getElementById('addGoalBtn').addEventListener('click', () => {
+            data.goals.push({
+                id: Date.now(),
+                title: '',
+                description: ''
+            });
+            renderGoals();
+        });
+
+        // Delete functions
+        function deleteEducation(index) {
+            data.education.splice(index, 1);
+            renderEducation();
+        }
+
+        function deleteProject(index) {
+            data.projects.splice(index, 1);
+            renderProjects();
+        }
+
+        function deleteRepository(index) {
+            data.repositories.splice(index, 1);
+            renderRepositories();
+        }
+
+        function deleteInterest(index) {
+            data.interests.items.splice(index, 1);
+            renderInterests();
+        }
+
+        function deleteGoal(index) {
+            data.goals.splice(index, 1);
+            renderGoals();
+        }
+
+        // Save all data
+        document.getElementById('saveBtn').addEventListener('click', async () => {
+            try {
+                // Save hero
+                data.hero.name = document.getElementById('heroName').value;
+                data.hero.tagline = document.getElementById('heroTagline').value;
+                data.hero.description = document.getElementById('heroDescription').value;
+                
+                // Save resume
+                data.resume.lastUpdated = document.getElementById('resumeDate').value;
+                
+                // Save interests
+                data.interests.intro = document.getElementById('interestsIntro').value;
+                
+                // Save contact
+                data.contact.intro = document.getElementById('contactIntro').value;
+                data.contact.email = document.getElementById('contactEmail').value;
+                data.contact.github = document.getElementById('contactGithub').value;
+                data.contact.linkedin = document.getElementById('contactLinkedin').value;
+                data.contact.twitter = document.getElementById('contactTwitter').value;
+                data.contact.medium = document.getElementById('contactMedium').value;
+                data.contact.instagram = document.getElementById('contactInstagram').value;
+                
+                // Try to save to server
+                try {
+                    const response = await fetch('/api/data', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    if (response.ok) {
+                        const result = await response.json();
+                        console.log('✓ Data saved to server:', result);
+                        showMessage('✓ Saved successfully! Refresh index.html to see changes.');
+                    } else {
+                        throw new Error('Server save failed');
+                    }
+                } catch (error) {
+                    console.warn('Could not save to server, falling back to download...', error);
+                    
+                    // Fallback: Download data.json file
+                    const dataStr = JSON.stringify(data, null, 2);
+                    const blob = new Blob([dataStr], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'data.json';
+                    link.click();
+                    URL.revokeObjectURL(url);
+                    
+                    showMessage('✓ Data exported! Replace data.json in public folder and refresh.');
+                }
+                
+                // Also save to localStorage as backup
+                localStorage.setItem('portfolioData', JSON.stringify(data));
+                
+            } catch (error) {
+                console.error('Save error:', error);
+                showMessage('✗ Save failed: ' + error.message);
+            }
+        });
+
+        // Export data
+        document.getElementById('exportBtn').addEventListener('click', () => {
+            const dataStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'portfolio-data.json';
+            link.click();
+            showMessage('✓ Exported!');
+        });
+
+        // Import data
+        document.getElementById('importBtn').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        data = JSON.parse(event.target.result);
+                        loadData();
+                        showMessage('✓ Imported!');
+                    } catch (error) {
+                        showMessage('✗ Import failed');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        // Show message
+        function showMessage(msg) {
+            const el = document.getElementById('saveMessage');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        // Initialize - Load from API
+        async function initializeData() {
+            try {
+                // Try to load from API first
+                const response = await fetch('/api/data');
+                if (response.ok) {
+                    data = await response.json();
+                    console.log('✓ Data loaded from server');
+                } else {
+                    throw new Error('Failed to load from server');
+                }
+            } catch (error) {
+                console.warn('Could not load from server, trying data.json...', error);
+                try {
+                    // Fallback to direct data.json
+                    const response = await fetch('data.json');
+                    if (response.ok) {
+                        data = await response.json();
+                        console.log('✓ Data loaded from data.json');
+                    }
+                } catch (err) {
+                    console.error('Failed to load data:', err);
+                }
+            }
+            loadData();
+        }
+        
+
+// Add this complete script section to your admin.html (replace existing script)
+
+// Render Repositories
+function renderRepositories() {
+    const list = document.getElementById('repositoriesList');
+    list.innerHTML = data.repositories.map((repo, index) => `
+        <div class="entry-card">
+            <div class="entry-header">
+                <h3 class="entry-title">Repository Entry</h3>
+                <button class="btn-delete" onclick="deleteRepository(${index})">🗑️</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Repository Name</label>
+                <input type="text" class="form-input" value="${repo.name}" onchange="data.repositories[${index}].name = this.value">
+            </div>
+            <div class="form-group">
+                <label class="form-label">GitHub Link</label>
+                <input type="text" class="form-input" value="${repo.link}" onchange="data.repositories[${index}].link = this.value">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="form-textarea" rows="3" onchange="data.repositories[${index}].description = this.value">${repo.description}</textarea>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label">Language</label>
+                    <input type="text" class="form-input" value="${repo.language}" onchange="data.repositories[${index}].language = this.value">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Last Updated</label>
+                    <input type="text" class="form-input" value="${repo.updated}" onchange="data.repositories[${index}].updated = this.value">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label">Stars</label>
+                    <input type="number" class="form-input" value="${repo.stars}" onchange="data.repositories[${index}].stars = parseInt(this.value)">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Forks</label>
+                    <input type="number" class="form-input" value="${repo.forks}" onchange="data.repositories[${index}].forks = parseInt(this.value)">
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Render Interests
+function renderInterests() {
+    const list = document.getElementById('interestsList');
+    list.innerHTML = data.interests.items.map((interest, index) => `
+        <div class="entry-card">
+            <div class="entry-header">
+                <h3 class="entry-title">Interest Entry</h3>
+                <button class="btn-delete" onclick="deleteInterest(${index})">🗑️</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Icon (emoji)</label>
+                <input type="text" class="form-input" value="${interest.icon}" onchange="data.interests.items[${index}].icon = this.value" placeholder="e.g., 📚">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Title</label>
+                <input type="text" class="form-input" value="${interest.title}" onchange="data.interests.items[${index}].title = this.value">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="form-textarea" rows="3" onchange="data.interests.items[${index}].description = this.value">${interest.description}</textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Link Text</label>
+                <input type="text" class="form-input" value="${interest.linkText}" onchange="data.interests.items[${index}].linkText = this.value">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Link URL</label>
+                <input type="text" class="form-input" value="${interest.linkUrl}" onchange="data.interests.items[${index}].linkUrl = this.value">
+            </div>
+        </div>
+    `).join('');
+}
+
+// Render Projects - COMPLETE VERSION WITH PDF AND GALLERY
+function renderProjects() {
+    const list = document.getElementById('projectsList');
+    list.innerHTML = data.projects.map((proj, index) => `
+        <div class="entry-card">
+            <div class="entry-header">
+                <h3 class="entry-title">Project #${index + 1}: ${proj.title || 'New Project'}</h3>
+                <button class="btn-delete" onclick="deleteProject(${index})">🗑️</button>
+            </div>
+            
+            <!-- Basic Info -->
+            <div class="form-group">
+                <label class="form-label">Project Title *</label>
+                <input type="text" class="form-input" value="${proj.title || ''}" 
+                    onchange="data.projects[${index}].title = this.value" 
+                    placeholder="ML Image Classification System">
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <input type="text" class="form-input" value="${proj.category || ''}" 
+                        onchange="data.projects[${index}].category = this.value" 
+                        placeholder="Machine Learning">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="text" class="form-input" value="${proj.date || ''}" 
+                        onchange="data.projects[${index}].date = this.value" 
+                        placeholder="2024">
+                </div>
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label">Duration</label>
+                    <input type="text" class="form-input" value="${proj.duration || ''}" 
+                        onchange="data.projects[${index}].duration = this.value" 
+                        placeholder="3 months">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Team</label>
+                    <input type="text" class="form-input" value="${proj.team || ''}" 
+                        onchange="data.projects[${index}].team = this.value" 
+                        placeholder="Solo Project">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Short Description *</label>
+                <textarea class="form-textarea" rows="3" 
+                    onchange="data.projects[${index}].description = this.value"
+                    placeholder="Brief description">${proj.description || ''}</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">GitHub URL *</label>
+                <input type="text" class="form-input" value="${proj.link || ''}" 
+                    onchange="data.projects[${index}].link = this.value"
+                    placeholder="https://github.com/username/repo">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Live Demo URL</label>
+                <input type="text" class="form-input" value="${proj.liveDemo || ''}" 
+                    onchange="data.projects[${index}].liveDemo = this.value">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Video URL (YouTube or direct link)</label>
+                <input type="text" class="form-input" value="${proj.videoUrl || ''}" 
+                    onchange="data.projects[${index}].videoUrl = this.value">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Technologies (comma-separated)</label>
+                <input type="text" class="form-input" 
+                    value="${(proj.technologies || []).join(', ')}" 
+                    onchange="data.projects[${index}].technologies = this.value.split(',').map(s => s.trim())">
+            </div>
+            
+            <!-- PDF Upload Section -->
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #262626;">
+                <div class="form-group">
+                    <label class="form-label">📄 Project PDF Document</label>
+                    <div class="file-upload-area" id="projectPdfUpload-${index}">
+                        <p>📄 Click to upload PDF document</p>
+                        <input type="file" id="projectPdfInput-${index}" accept=".pdf" style="display: none;">
+                    </div>
+                    <div id="projectPdfPreview-${index}">
+                        ${proj.pdfFile ? `
+                            <div class="preview-box">
+                                <div class="preview-info">
+                                    <span>✓ ${proj.pdfFileName || 'document.pdf'}</span>
+                                </div>
+                                <button class="btn-delete" onclick="removeProjectPdf(${index})">🗑️</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gallery Images Section -->
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #262626;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <label class="form-label">🖼️ Gallery Images</label>
+                    <button type="button" class="btn btn-secondary" style="padding: 0.25rem 0.75rem;" 
+                        onclick="document.getElementById('galleryInput-${index}').click()">+ Add Images</button>
+                </div>
+                <input type="file" id="galleryInput-${index}" accept="image/*" multiple style="display: none;">
+                <div id="galleryPreview-${index}" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;">
+                    ${renderGalleryImages(proj.gallery || [], index)}
+                </div>
+            </div>
+            
+            <!-- Stats Builder -->
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #262626;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <label class="form-label">📊 Stats</label>
+                    <button type="button" class="btn btn-secondary" style="padding: 0.25rem 0.75rem;" 
+                        onclick="addStat(${index})">+ Add</button>
+                </div>
+                <div id="stats-${index}">
+                    ${renderStats(proj.stats || [], index)}
+                </div>
+            </div>
+            
+            <!-- Features Builder -->
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #262626;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <label class="form-label">✨ Features</label>
+                    <button type="button" class="btn btn-secondary" style="padding: 0.25rem 0.75rem;" 
+                        onclick="addFeature(${index})">+ Add</button>
+                </div>
+                <div id="features-${index}">
+                    ${renderFeatures(proj.features || [], index)}
+                </div>
+            </div>
+            
+            <div class="form-group" style="margin-top: 2rem;">
+                <label class="form-label">Documentation (HTML)</label>
+                <textarea class="form-textarea" rows="6" 
+                    onchange="data.projects[${index}].documentation = this.value">${proj.documentation || ''}</textarea>
+            </div>
+        </div>
+    `).join('');
+    
+    // Attach event listeners for PDF and gallery uploads
+    data.projects.forEach((proj, index) => {
+        // PDF upload
+        const pdfUpload = document.getElementById(`projectPdfUpload-${index}`);
+        const pdfInput = document.getElementById(`projectPdfInput-${index}`);
+        if (pdfUpload && pdfInput) {
+            pdfUpload.onclick = () => pdfInput.click();
+            pdfInput.onchange = (e) => handleProjectPdfUpload(index, e);
+        }
+        
+        // Gallery upload
+        const galleryInput = document.getElementById(`galleryInput-${index}`);
+        if (galleryInput) {
+            galleryInput.onchange = (e) => handleGalleryUpload(index, e);
+        }
+    });
+}
+
+// Gallery Image Renderer
+function renderGalleryImages(gallery, projIndex) {
+    if (!gallery || gallery.length === 0) {
+        return '<p style="color: #71717a; grid-column: 1/-1; text-align: center;">No images yet</p>';
+    }
+    return gallery.map((img, i) => `
+        <div style="position: relative; border: 1px solid #404040; border-radius: 0.5rem; overflow: hidden; aspect-ratio: 16/9;">
+            <img src="${img}" style="width: 100%; height: 100%; object-fit: cover;">
+            <button class="btn-delete" onclick="removeGalleryImage(${projIndex}, ${i})" 
+                style="position: absolute; top: 0.5rem; right: 0.5rem; background: rgba(0,0,0,0.8); padding: 0.5rem; border-radius: 0.25rem;">
+                🗑️
+            </button>
+        </div>
+    `).join('');
+}
+
+// Handle Gallery Upload
+function handleGalleryUpload(projIndex, event) {
+    const files = Array.from(event.target.files);
+    if (!data.projects[projIndex].gallery) {
+        data.projects[projIndex].gallery = [];
+    }
+    
+    let processed = 0;
+    files.forEach(file => {
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                data.projects[projIndex].gallery.push(e.target.result);
+                processed++;
+                if (processed === files.length) {
+                    renderProjects();
+                }
+            };
+            reader.readAsDataURL(file);
+        } else {
+            processed++;
+        }
+    });
+}
+
+// Remove Gallery Image
+function removeGalleryImage(projIndex, imgIndex) {
+    data.projects[projIndex].gallery.splice(imgIndex, 1);
+    renderProjects();
+}
+
+// PDF Upload Handler
+function handleProjectPdfUpload(index, event) {
+    const file = event.target.files[0];
+    if (file && file.type === 'application/pdf') {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            data.projects[index].pdfFile = e.target.result;
+            data.projects[index].pdfFileName = file.name;
+            renderProjects();
+        };
+        reader.readAsDataURL(file);
+    } else {
+        alert('Please upload a PDF file');
+    }
+}
+
+// Remove Project PDF
+function removeProjectPdf(index) {
+    data.projects[index].pdfFile = '';
+    data.projects[index].pdfFileName = '';
+    renderProjects();
+}
+
+function renderStats(stats, projIndex) {
+    if (!stats || stats.length === 0) return '<p style="color: #71717a;">No stats yet</p>';
+    return stats.map((stat, i) => `
+        <div style="background: #1a1a1a; padding: 1rem; border-radius: 0.5rem; margin-bottom: 0.5rem; display: flex; gap: 0.5rem;">
+            <input type="text" class="form-input" value="${stat.value || ''}" 
+                onchange="data.projects[${projIndex}].stats[${i}].value = this.value" 
+                placeholder="95%" style="flex: 1;">
+            <input type="text" class="form-input" value="${stat.label || ''}" 
+                onchange="data.projects[${projIndex}].stats[${i}].label = this.value" 
+                placeholder="Accuracy" style="flex: 1;">
+            <button class="btn-delete" onclick="removeStat(${projIndex}, ${i})">🗑️</button>
+        </div>
+    `).join('');
+}
+
+function renderFeatures(features, projIndex) {
+    if (!features || features.length === 0) return '<p style="color: #71717a;">No features yet</p>';
+    return features.map((feat, i) => `
+        <div style="background: #1a1a1a; padding: 1rem; border-radius: 0.5rem; margin-bottom: 0.5rem;">
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <input type="text" class="form-input" value="${feat.icon || ''}" 
+                    onchange="data.projects[${projIndex}].features[${i}].icon = this.value" 
+                    placeholder="🎯" style="width: 60px; text-align: center;">
+                <input type="text" class="form-input" value="${feat.title || ''}" 
+                    onchange="data.projects[${projIndex}].features[${i}].title = this.value" 
+                    placeholder="Title" style="flex: 1;">
+                <button class="btn-delete" onclick="removeFeature(${projIndex}, ${i})">🗑️</button>
+            </div>
+            <textarea class="form-textarea" rows="2" 
+                onchange="data.projects[${projIndex}].features[${i}].description = this.value"
+                placeholder="Description">${feat.description || ''}</textarea>
+        </div>
+    `).join('');
+}
+
+function addStat(projIndex) {
+    if (!data.projects[projIndex].stats) data.projects[projIndex].stats = [];
+    data.projects[projIndex].stats.push({ value: '', label: '' });
+    renderProjects();
+}
+
+function removeStat(projIndex, statIndex) {
+    data.projects[projIndex].stats.splice(statIndex, 1);
+    renderProjects();
+}
+
+function addFeature(projIndex) {
+    if (!data.projects[projIndex].features) data.projects[projIndex].features = [];
+    data.projects[projIndex].features.push({ icon: '✨', title: '', description: '' });
+    renderProjects();
+}
+
+function removeFeature(projIndex, featIndex) {
+    data.projects[projIndex].features.splice(featIndex, 1);
+    renderProjects();
+}
+
+
+
+
+
+        // Call initialization
+        initializeData();
+    </script>
+</body>
+</html>

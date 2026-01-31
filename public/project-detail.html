@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - Muhammad Farhan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .project-detail-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(ellipse at center, var(--bg-secondary) 0%, var(--bg-primary) 70%);
+            padding: 8rem 0 4rem;
+        }
+
+        .project-detail-header {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .project-badge {
+            display: inline-block;
+            background: var(--accent-tertiary);
+            color: var(--accent-primary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-size: var(--text-6xl);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-subtitle {
+            font-size: var(--text-xl);
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .video-section {
+            background: var(--bg-secondary);
+            padding: 4rem 0;
+        }
+
+        .video-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--border-radius-xl);
+            background: var(--bg-card);
+            border: 1px solid var(--border-primary);
+        }
+
+        .video-wrapper iframe,
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: var(--border-radius-xl);
+        }
+
+        .content-section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: var(--text-4xl);
+            margin-bottom: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-primary);
+            transition: var(--transition-normal);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: var(--text-xl);
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .tech-item {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-primary);
+            text-align: center;
+            transition: var(--transition-normal);
+        }
+
+        .tech-item:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: var(--bg-card);
+            border: 1px solid var(--border-primary);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-normal);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .documentation {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-primary);
+            margin-bottom: 2rem;
+        }
+
+        .doc-content {
+            line-height: 1.8;
+        }
+
+        .doc-content h3 {
+            color: var(--accent-primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .doc-content ul {
+            list-style: none;
+            padding-left: 1.5rem;
+        }
+
+        .doc-content li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .doc-content li::before {
+            content: "→";
+            position: absolute;
+            left: -1.5rem;
+            color: var(--accent-primary);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            transition: var(--transition-fast);
+        }
+
+        .back-button:hover {
+            color: var(--accent-primary);
+        }
+
+        .project-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-primary);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">Muhammad Farhan</a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html#hero" class="nav-link">Home</a>
+                <a href="index.html#education" class="nav-link">Education</a>
+                <a href="index.html#projects" class="nav-link">Projects</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Hero -->
+    <section class="project-detail-hero">
+        <div class="container">
+            <a href="index.html#projects" class="back-button">
+                ← Back to Projects
+            </a>
+            <div class="project-detail-header">
+                <div class="project-badge" id="projectCategory">Featured Project</div>
+                <h1 class="project-title" id="projectTitle">Loading...</h1>
+                <p class="project-subtitle" id="projectSubtitle"></p>
+                
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <span>📅</span>
+                        <span id="projectDate">2024</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>⏱️</span>
+                        <span id="projectDuration">3 months</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>👥</span>
+                        <span id="projectTeam">Solo Project</span>
+                    </div>
+                </div>
+
+                <div class="project-links">
+                    <a href="#" id="githubLink" target="_blank" class="btn btn-primary">
+                        View on GitHub
+                    </a>
+                    <a href="#" id="liveLink" target="_blank" class="btn btn-secondary">
+                        Live Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Demo Section -->
+    <section class="video-section">
+        <div class="video-container">
+            <div class="section-header">
+                <h2>Project Demo</h2>
+                <p style="color: var(--text-secondary); text-align: center;">Watch the project in action</p>
+            </div>
+            <div class="video-wrapper" id="videoWrapper">
+                <!-- Video will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Stats -->
+    <section class="content-section">
+        <div class="container">
+            <div class="project-stats" id="projectStats">
+                <!-- Stats will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="content-section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Key Features</h2>
+            </div>
+            <div class="features-grid" id="featuresGrid">
+                <!-- Features will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technology Stack</h2>
+            </div>
+            <div class="tech-stack-grid" id="techStackGrid">
+                <!-- Tech stack will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation -->
+    <section class="content-section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Documentation</h2>
+            </div>
+            <div class="documentation">
+                <div class="doc-content" id="documentationContent">
+                    <!-- Documentation will be injected here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- pdf section -->   
+<section class="content-section" id="pdfSection" style="display: none;">
+    <div class="container">
+        <div class="section-header">
+            <h2>📄 Project Documentation</h2>
+        </div>
+        <div class="pdf-viewer-container">
+            <div class="pdf-controls">
+                <button id="downloadPdf" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2"/>
+                        <polyline points="7,10 12,15 17,10" stroke="currentColor" stroke-width="2"/>
+                        <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Download PDF
+                </button>
+                <span id="pdfFileName" style="color: var(--text-secondary);"></span>
+            </div>
+            <div class="pdf-embed" id="pdfEmbed">
+                <!-- PDF will be loaded here -->
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+   <!-- 2. Replace Gallery Section with Swipeable Version -->
+<section class="content-section" id="gallerySection">
+    <div class="container">
+        <div class="section-header">
+            <h2>📸 Screenshots & Gallery</h2>
+        </div>
+        
+        <!-- Swipeable Gallery -->
+        <div class="gallery-swiper-container">
+            <div class="gallery-swiper" id="gallerySwiper">
+                <!-- Images will be injected here -->
+            </div>
+            <button class="gallery-nav gallery-prev" id="galleryPrev">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <button class="gallery-nav gallery-next" id="galleryNext">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="gallery-dots" id="galleryDots"></div>
+        </div>
+        
+        <!-- Thumbnail Strip -->
+        <div class="gallery-thumbnails" id="galleryThumbnails">
+            <!-- Thumbnails will be injected here -->
+        </div>
+    </div>
+</section>
+
+<style>
+/* PDF Viewer Styles */
+.pdf-viewer-container {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-primary);
+    overflow: hidden;
+}
+
+.pdf-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.pdf-embed {
+    width: 100%;
+    min-height: 600px;
+    background: var(--bg-primary);
+}
+
+.pdf-embed iframe {
+    width: 100%;
+    height: 600px;
+    border: none;
+}
+
+.pdf-embed embed {
+    width: 100%;
+    height: 600px;
+}
+
+/* Swipeable Gallery Styles */
+.gallery-swiper-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 2rem;
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+}
+
+.gallery-swiper {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.gallery-swiper::-webkit-scrollbar {
+    display: none;
+}
+
+.gallery-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    position: relative;
+    aspect-ratio: 16/9;
+}
+
+.gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--bg-primary);
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+.gallery-nav:hover {
+    background: rgba(20, 184, 166, 0.9);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.gallery-prev {
+    left: 1rem;
+}
+
+.gallery-next {
+    right: 1rem;
+}
+
+.gallery-dots {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    z-index: 10;
+}
+
+.gallery-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.gallery-dot.active {
+    background: var(--accent-primary);
+    width: 30px;
+    border-radius: 5px;
+}
+
+/* Thumbnails */
+.gallery-thumbnails {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 1rem 0;
+    scroll-behavior: smooth;
+}
+
+.gallery-thumbnails::-webkit-scrollbar {
+    height: 6px;
+}
+
+.gallery-thumbnails::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+    border-radius: 3px;
+}
+
+.gallery-thumbnails::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 3px;
+}
+
+.gallery-thumb {
+    flex: 0 0 150px;
+    height: 100px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.gallery-thumb:hover {
+    border-color: var(--accent-primary);
+    transform: scale(1.05);
+}
+
+.gallery-thumb.active {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.5);
+}
+
+.gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .gallery-nav {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .gallery-prev {
+        left: 0.5rem;
+    }
+    
+    .gallery-next {
+        right: 0.5rem;
+    }
+}
+</style>
+
+<script>
+// Update the loadProjectDetails function to include PDF and Gallery
+
+async function loadProjectDetails() {
+    try {
+        const response = await fetch('data.json');
+        const data = await response.json();
+        const project = data.projects.find(p => p.id == projectId);
+        
+        if (!project) {
+            document.getElementById('projectTitle').textContent = 'Project Not Found';
+            return;
+        }
+
+        // ... existing code for basic info, video, stats, features, tech, docs ...
+
+        // PDF Section
+        if (project.pdfFile) {
+            const pdfSection = document.getElementById('pdfSection');
+            pdfSection.style.display = 'block';
+            
+            document.getElementById('pdfFileName').textContent = project.pdfFileName || 'Project Document.pdf';
+            
+            const pdfEmbed = document.getElementById('pdfEmbed');
+            pdfEmbed.innerHTML = `<embed src="${project.pdfFile}" type="application/pdf" width="100%" height="600px">`;
+            
+            document.getElementById('downloadPdf').onclick = () => {
+                const link = document.createElement('a');
+                link.href = project.pdfFile;
+                link.download = project.pdfFileName || 'project-document.pdf';
+                link.click();
+            };
+        } else {
+            document.getElementById('pdfSection').style.display = 'none';
+        }
+
+        // Swipeable Gallery
+        if (project.gallery && project.gallery.length > 0) {
+            const gallerySwiper = document.getElementById('gallerySwiper');
+            const galleryDots = document.getElementById('galleryDots');
+            const galleryThumbnails = document.getElementById('galleryThumbnails');
+            
+            // Create slides
+            gallerySwiper.innerHTML = project.gallery.map((image, index) => `
+                <div class="gallery-slide">
+                    <img src="${image}" alt="Screenshot ${index + 1}" loading="lazy">
+                </div>
+            `).join('');
+            
+            // Create dots
+            galleryDots.innerHTML = project.gallery.map((_, index) => `
+                <div class="gallery-dot ${index === 0 ? 'active' : ''}" data-index="${index}"></div>
+            `).join('');
+            
+            // Create thumbnails
+            galleryThumbnails.innerHTML = project.gallery.map((image, index) => `
+                <div class="gallery-thumb ${index === 0 ? 'active' : ''}" data-index="${index}">
+                    <img src="${image}" alt="Thumbnail ${index + 1}">
+                </div>
+            `).join('');
+            
+            // Gallery functionality
+            let currentIndex = 0;
+            
+            function updateGallery(index) {
+                currentIndex = index;
+                const slideWidth = gallerySwiper.querySelector('.gallery-slide').offsetWidth;
+                gallerySwiper.scrollLeft = slideWidth * index;
+                
+                // Update dots
+                document.querySelectorAll('.gallery-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+                
+                // Update thumbnails
+                document.querySelectorAll('.gallery-thumb').forEach((thumb, i) => {
+                    thumb.classList.toggle('active', i === index);
+                });
+            }
+            
+            // Navigation buttons
+            document.getElementById('galleryPrev').onclick = () => {
+                const newIndex = currentIndex > 0 ? currentIndex - 1 : project.gallery.length - 1;
+                updateGallery(newIndex);
+            };
+            
+            document.getElementById('galleryNext').onclick = () => {
+                const newIndex = currentIndex < project.gallery.length - 1 ? currentIndex + 1 : 0;
+                updateGallery(newIndex);
+            };
+            
+            // Dot click
+            document.querySelectorAll('.gallery-dot').forEach(dot => {
+                dot.onclick = () => updateGallery(parseInt(dot.dataset.index));
+            });
+            
+            // Thumbnail click
+            document.querySelectorAll('.gallery-thumb').forEach(thumb => {
+                thumb.onclick = () => updateGallery(parseInt(thumb.dataset.index));
+            });
+            
+            // Touch swipe support
+            let startX = 0;
+            gallerySwiper.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            });
+            
+            gallerySwiper.addEventListener('touchend', (e) => {
+                const endX = e.changedTouches[0].clientX;
+                const diff = startX - endX;
+                
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0 && currentIndex < project.gallery.length - 1) {
+                        updateGallery(currentIndex + 1);
+                    } else if (diff < 0 && currentIndex > 0) {
+                        updateGallery(currentIndex - 1);
+                    }
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    document.getElementById('galleryPrev').click();
+                } else if (e.key === 'ArrowRight') {
+                    document.getElementById('galleryNext').click();
+                }
+            });
+            
+        } else {
+            document.getElementById('gallerySection').style.display = 'none';
+        }
+
+    } catch (error) {
+        console.error('Error loading project:', error);
+    }
+}
+</script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Muhammad Farhan. Built with passion for clean code and great design.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+       // Complete Fixed Script for project-detail.html
+// Replace the existing script section with this
+
+// Get project ID from URL
+const urlParams = new URLSearchParams(window.location.search);
+const projectId = urlParams.get('id');
+
+// Load project data
+async function loadProjectDetails() {
+    try {
+        // Try API first
+        let response;
+        try {
+            response = await fetch('/api/data');
+        } catch (e) {
+            // Fallback to data.json
+            response = await fetch('data.json');
+        }
+        
+        const data = await response.json();
+        
+        // Find project by ID
+        const project = data.projects.find(p => p.id == projectId);
+        
+        if (!project) {
+            document.getElementById('projectTitle').textContent = 'Project Not Found';
+            return;
+        }
+
+        // Update page title
+        document.title = `${project.title} - Muhammad Farhan`;
+
+        // Populate basic info
+        document.getElementById('projectTitle').textContent = project.title;
+        document.getElementById('projectSubtitle').textContent = project.description;
+        document.getElementById('projectCategory').textContent = project.category || 'Featured Project';
+        document.getElementById('projectDate').textContent = project.date || '2024';
+        document.getElementById('projectDuration').textContent = project.duration || '3 months';
+        document.getElementById('projectTeam').textContent = project.team || 'Solo Project';
+
+        // Links
+        const githubLink = document.getElementById('githubLink');
+        const liveLink = document.getElementById('liveLink');
+        
+        if (project.link) {
+            githubLink.href = project.link;
+        } else {
+            githubLink.style.display = 'none';
+        }
+
+        if (project.liveDemo) {
+            liveLink.href = project.liveDemo;
+        } else {
+            liveLink.style.display = 'none';
+        }
+
+        // Video
+        if (project.videoUrl) {
+            const videoWrapper = document.getElementById('videoWrapper');
+            if (project.videoUrl.includes('youtube.com') || project.videoUrl.includes('youtu.be')) {
+                // YouTube video
+                let videoId = project.videoUrl.split('v=')[1] || project.videoUrl.split('/').pop();
+                videoId = videoId.split('&')[0];
+                videoWrapper.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            } else {
+                // Direct video file
+                videoWrapper.innerHTML = `<video controls><source src="${project.videoUrl}" type="video/mp4">Your browser does not support the video tag.</video>`;
+            }
+        } else {
+            document.querySelector('.video-section').style.display = 'none';
+        }
+
+        // Stats
+        if (project.stats && project.stats.length > 0) {
+            const statsHtml = project.stats.map(stat => `
+                <div class="stat-box">
+                    <div class="stat-value">${stat.value}</div>
+                    <div class="stat-label">${stat.label}</div>
+                </div>
+            `).join('');
+            document.getElementById('projectStats').innerHTML = statsHtml;
+        } else {
+            document.querySelector('.project-stats').style.display = 'none';
+        }
+
+        // Features
+        if (project.features && project.features.length > 0) {
+            const featuresHtml = project.features.map(feature => `
+                <div class="feature-card">
+                    <div class="feature-icon">${feature.icon || '✨'}</div>
+                    <h3 class="feature-title">${feature.title}</h3>
+                    <p>${feature.description}</p>
+                </div>
+            `).join('');
+            document.getElementById('featuresGrid').innerHTML = featuresHtml;
+        } else {
+            document.querySelector('.features-grid').closest('.content-section').style.display = 'none';
+        }
+
+        // Tech Stack
+        if (project.technologies && project.technologies.length > 0) {
+            const techHtml = project.technologies.map(tech => `
+                <div class="tech-item">
+                    <div style="font-weight: 600; color: var(--accent-primary);">${tech}</div>
+                </div>
+            `).join('');
+            document.getElementById('techStackGrid').innerHTML = techHtml;
+        }
+
+        // Documentation
+        if (project.documentation) {
+            document.getElementById('documentationContent').innerHTML = project.documentation;
+        } else {
+            document.querySelector('.documentation').closest('.content-section').style.display = 'none';
+        }
+
+        // PDF Section - FIXED
+        if (project.pdfFile) {
+            const pdfSection = document.getElementById('pdfSection');
+            pdfSection.style.display = 'block';
+            
+            document.getElementById('pdfFileName').textContent = project.pdfFileName || 'Project Document.pdf';
+            
+            const pdfEmbed = document.getElementById('pdfEmbed');
+            pdfEmbed.innerHTML = `<embed src="${project.pdfFile}" type="application/pdf" width="100%" height="600px">`;
+            
+            document.getElementById('downloadPdf').onclick = () => {
+                const link = document.createElement('a');
+                link.href = project.pdfFile;
+                link.download = project.pdfFileName || 'project-document.pdf';
+                link.click();
+            };
+        } else {
+            document.getElementById('pdfSection').style.display = 'none';
+        }
+
+        // Swipeable Gallery - FIXED
+        if (project.gallery && project.gallery.length > 0) {
+            const gallerySection = document.getElementById('gallerySection');
+            gallerySection.style.display = 'block';
+            
+            const gallerySwiper = document.getElementById('gallerySwiper');
+            const galleryDots = document.getElementById('galleryDots');
+            const galleryThumbnails = document.getElementById('galleryThumbnails');
+            
+            // Create slides
+            gallerySwiper.innerHTML = project.gallery.map((image, index) => `
+                <div class="gallery-slide">
+                    <img src="${image}" alt="Screenshot ${index + 1}" loading="lazy">
+                </div>
+            `).join('');
+            
+            // Create dots
+            galleryDots.innerHTML = project.gallery.map((_, index) => `
+                <div class="gallery-dot ${index === 0 ? 'active' : ''}" data-index="${index}"></div>
+            `).join('');
+            
+            // Create thumbnails
+            galleryThumbnails.innerHTML = project.gallery.map((image, index) => `
+                <div class="gallery-thumb ${index === 0 ? 'active' : ''}" data-index="${index}">
+                    <img src="${image}" alt="Thumbnail ${index + 1}">
+                </div>
+            `).join('');
+            
+            // Gallery functionality
+            let currentIndex = 0;
+            
+            function updateGallery(index) {
+                currentIndex = index;
+                const slideWidth = gallerySwiper.querySelector('.gallery-slide').offsetWidth;
+                gallerySwiper.scrollLeft = slideWidth * index;
+                
+                // Update dots
+                document.querySelectorAll('.gallery-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+                
+                // Update thumbnails
+                document.querySelectorAll('.gallery-thumb').forEach((thumb, i) => {
+                    thumb.classList.toggle('active', i === index);
+                });
+            }
+            
+            // Navigation buttons
+            document.getElementById('galleryPrev').onclick = () => {
+                const newIndex = currentIndex > 0 ? currentIndex - 1 : project.gallery.length - 1;
+                updateGallery(newIndex);
+            };
+            
+            document.getElementById('galleryNext').onclick = () => {
+                const newIndex = currentIndex < project.gallery.length - 1 ? currentIndex + 1 : 0;
+                updateGallery(newIndex);
+            };
+            
+            // Dot click
+            document.querySelectorAll('.gallery-dot').forEach(dot => {
+                dot.onclick = () => updateGallery(parseInt(dot.dataset.index));
+            });
+            
+            // Thumbnail click
+            document.querySelectorAll('.gallery-thumb').forEach(thumb => {
+                thumb.onclick = () => updateGallery(parseInt(thumb.dataset.index));
+            });
+            
+            // Touch swipe support
+            let startX = 0;
+            gallerySwiper.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            });
+            
+            gallerySwiper.addEventListener('touchend', (e) => {
+                const endX = e.changedTouches[0].clientX;
+                const diff = startX - endX;
+                
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0 && currentIndex < project.gallery.length - 1) {
+                        updateGallery(currentIndex + 1);
+                    } else if (diff < 0 && currentIndex > 0) {
+                        updateGallery(currentIndex - 1);
+                    }
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    document.getElementById('galleryPrev').click();
+                } else if (e.key === 'ArrowRight') {
+                    document.getElementById('galleryNext').click();
+                }
+            });
+            
+        } else {
+            document.getElementById('gallerySection').style.display = 'none';
+        }
+
+    } catch (error) {
+        console.error('Error loading project:', error);
+        document.getElementById('projectTitle').textContent = 'Error Loading Project';
+    }
+}
+
+// Load project on page load
+if (projectId) {
+    loadProjectDetails();
+} else {
+    document.getElementById('projectTitle').textContent = 'No Project Selected';
+    document.querySelector('.back-button').style.display = 'block';
+}
+    </script>
+</body>
+</html>
